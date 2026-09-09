@@ -11,7 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  .game-icon-badge.cd { background: linear-gradient(135deg, var(--blue), var(--purple)); display:flex; align-items:center; justify-content:center; font-family: var(--font-head); font-weight:800; font-size:24px; color:#050609; }
+  .game-icon-badge.cd { background: transparent; border: none; width: auto; height: 84px; display:flex; align-items:center; justify-content:flex-start; }
+  .game-icon-badge.cd img { width: auto; height: 100%; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -57,7 +58,7 @@
   <div class="wrap">
     <div class="breadcrumb"><a href="games.html">Games</a> / Cricket Dynasties</div>
     <div class="game-hero-top">
-      <div class="game-icon-badge cd">CD</div>
+      <div class="game-icon-badge cd"><img src="assets/Games/Logo.png" alt="Cricket Dynasty logo"></div>
       <div class="game-hero-title">
         <h1>Cricket Dynasties</h1>
         <p class="tagline">Build a dynasty, one over at a time.</p>
@@ -87,6 +88,7 @@
     </div>
 
     <div class="gallery-strip">
+      <img src="assets/Games/OutToBat.png" alt="Cricket Dynasties — walking out to bat at a packed stadium">
       <img src="public/screenshots/cricketdynasties-01-menu.png" alt="Cricket Dynasties main menu with Quick Match, Series and World Cup modes">
       <img src="public/screenshots/cricketdynasties-02-quickmatch.png" alt="Pick Teams screen comparing West Indies and India ratings">
       <img src="public/screenshots/cricketdynasties-03-toss.png" alt="Match Setup screen with stadium, pitch conditions and format">
