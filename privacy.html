@@ -63,7 +63,7 @@
 
 <section>
   <div class="wrap legal-content">
-    <p class="legal-updated">Last updated: September 5, 2026</p>
+    <p class="legal-updated">Last updated: December 18, 2026</p>
 
     <div class="legal-toc">
       <h4>On this page</h4>
@@ -119,10 +119,11 @@
     <h2 id="thirdparty">5. Third-Party Services</h2>
     <p>We rely on a small number of third-party services to run our Services, including:</p>
     <ul>
-      <li><strong>Hosting providers</strong> (such as GitHub Pages) to serve our website and Games</li>
-      <li><strong>Email providers</strong> to receive trial access requests and contact form submissions</li>
+      <li><strong>Vercel</strong> (hosting) to serve our website and Games. Like any web host, Vercel processes standard request data such as your IP address and browser details.</li>
+      <li><strong>Google Fonts</strong> to display the fonts on our website. When a page loads, your browser requests the fonts from Google's servers, which receive your IP address and browser details.</li>
+      <li><strong>Form and email providers</strong> (such as Formspree and our email host) to receive contact form submissions and trial access requests, and to manage newsletter sign-ups and send newsletter emails</li>
     </ul>
-    <p>These providers may process data on our behalf under their own security and privacy commitments. We do not sell your personal information to third parties.</p>
+    <p>Some of these providers are based in, or store data in, countries outside Australia, including the United States. These providers may process data on our behalf under their own security and privacy commitments. We do not sell your personal information to third parties.</p>
 
     <h2 id="sharing">6. How We Share Information</h2>
     <p>We only share information:</p>
@@ -144,7 +145,8 @@
 
     <h2 id="rights">10. Your Rights &amp; Choices</h2>
     <p>Depending on where you live, you may have rights to access, correct, delete or export your personal information, or to object to or restrict certain processing. To exercise any of these rights, contact us using the details below — we'll respond as required by applicable law.</p>
-    <p>You can unsubscribe from our newsletter at any time using the link in any email we send, or by contacting us directly.</p>
+    <p>You can unsubscribe from our newsletter at any time using the link in any email we send, or by contacting us directly. We only send marketing emails to people who have opted in, and every email identifies DigiBeast Studios as the sender, in line with the <em>Spam Act 2003</em> (Cth).</p>
+    <p><strong>Australian users.</strong> We aim to handle personal information in line with the Australian Privacy Principles in the <em>Privacy Act 1988</em> (Cth). You can ask to access or correct the personal information we hold about you by contacting us. If you have a privacy complaint, please contact us first and we'll respond within 30 days. If you're not satisfied with our response, you can complain to the Office of the Australian Information Commissioner (OAIC) at <a href="https://www.oaic.gov.au" style="color:var(--blue);" rel="noopener">oaic.gov.au</a>.</p>
 
     <h2 id="international">11. International Users</h2>
     <p>Our Services may be accessed from around the world, and information may be processed in countries other than your own, which may have different data protection laws. By using our Services, you consent to this transfer and processing.</p>
@@ -192,12 +194,12 @@
         <h5>Join Our Adventure</h5>
         <p>Get updates on new games, dev news and exclusive content.</p>
         <form class="newsletter-form">
-          <input type="email" placeholder="Enter your email" required>
+          <input type="email" name="email" placeholder="Enter your email" aria-label="Email address" required>
           <button type="submit" aria-label="Subscribe">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </form>
-        <div class="form-note">We'll never share your email. Unsubscribe anytime.</div>
+        <div class="form-note newsletter-status" role="status">By subscribing you agree to receive emails from DigiBeast Studios. We'll never share your email, and you can unsubscribe anytime. See our <a href="privacy.html">Privacy Policy</a>.</div>
       </div>
     </div>
     <div class="footer-bottom">
