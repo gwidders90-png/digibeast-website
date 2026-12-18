@@ -35,6 +35,44 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const CONTACT_EMAIL = 'accounts@digibeast.com.au';
 
+  // Zoho Campaigns newsletter list. Paste the values from the embedded sign-up
+  // form Zoho gives you: `action` is the <form action="..."> address and
+  // `fields` are its hidden inputs (name: value). While `action` is blank,
+  // newsletter sign-ups keep going to Formspree (FORM_ENDPOINTS.newsletter).
+  const ZOHO_SIGNUP = {
+    action: '',
+    emailField: 'CONTACT_EMAIL',
+    fields: {},
+  };
+
+  // Zoho's sign-up endpoint doesn't allow reading its reply from another site,
+  // so the form is posted into a hidden frame and the visitor stays on the page.
+  // Zoho then emails them a confirmation link (double opt-in).
+  const postToZoho = (email) => new Promise((resolve) => {
+    const name = 'zc-frame-' + Date.now();
+    const frame = document.createElement('iframe');
+    frame.name = name;
+    frame.title = 'Newsletter sign-up';
+    frame.hidden = true;
+    const f = document.createElement('form');
+    f.method = 'POST';
+    f.action = ZOHO_SIGNUP.action;
+    f.target = name;
+    f.hidden = true;
+    const add = (k, v) => {
+      const i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = v;
+      f.appendChild(i);
+    };
+    Object.entries(ZOHO_SIGNUP.fields).forEach(([k, v]) => add(k, v));
+    add(ZOHO_SIGNUP.emailField, email);
+    document.body.append(frame, f);
+    const done = () => { setTimeout(() => { frame.remove(); f.remove(); }, 1000); resolve(); };
+    frame.addEventListener('load', done, { once: true });
+    setTimeout(done, 8000);
+    f.submit();
+  });
+
   // Sends a form to Formspree with AJAX, so visitors stay on the page.
   // `subject` becomes the email subject; `_gotcha` is Formspree's spam trap.
   const postForm = async (endpoint, data, subject) => {
@@ -95,6 +133,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const btn = form.querySelector('button');
       const original = btn.innerHTML;
+
+      if (ZOHO_SIGNUP.action) {
+        if (form.querySelector('[name="_gotcha"]')?.value) return; // bot
+        btn.disabled = true;
+        await postToZoho(input.value.trim());
+        btn.innerHTML = '&#10003;';
+        input.value = '';
+        setNote('Almost done! Check your inbox and click the link to confirm your subscription.');
+        setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 6000);
+        return;
+      }
 
       if (!FORM_ENDPOINTS.newsletter) {
         openMail('Newsletter sign-up', 'Please add ' + input.value + ' to the DigiBeast Studios newsletter.');
