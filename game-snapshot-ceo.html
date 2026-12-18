@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Snapshot CEO — DigiBeast Studios</title>
 <meta name="description" content="Snapshot CEO is a strategic product management simulation set in the global camera industry. Read the market, back the right bets, and lead Snapshot to the top.">
-<link rel="icon" href="assets/logos/icon.jpg">
+<link rel="canonical" href="https://digibeast.com.au/game-snapshot-ceo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DigiBeast Studios">
+<meta property="og:title" content="Snapshot CEO — DigiBeast Studios">
+<meta property="og:description" content="Snapshot CEO is a strategic product management simulation set in the global camera industry. Read the market, back the right bets, and lead Snapshot to the top.">
+<meta property="og:url" content="https://digibeast.com.au/game-snapshot-ceo.html">
+<meta property="og:image" content="https://digibeast.com.au/assets/og/og-snapshot-ceo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snapshot CEO — DigiBeast Studios">
+<meta name="twitter:description" content="Snapshot CEO is a strategic product management simulation set in the global camera industry. Read the market, back the right bets, and lead Snapshot to the top.">
+<meta name="twitter:image" content="https://digibeast.com.au/assets/og/og-snapshot-ceo.jpg">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,8 +31,10 @@
 <style>
   .game-icon-badge.sc { background: linear-gradient(135deg, var(--gold), var(--orange)); display:flex; align-items:center; justify-content:center; font-family: var(--font-head); font-weight:800; font-size:24px; color:#050609; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Snapshot CEO", "description": "A business strategy sim set in the global camera industry: found a startup, outmanoeuvre rivals and grow into an industry leader.", "url": "https://digibeast.com.au/game-snapshot-ceo.html", "image": "https://digibeast.com.au/assets/og/og-snapshot-ceo.jpg", "genre": ["Strategy", "Simulation", "Business"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "DigiBeast Studios", "url": "https://digibeast.com.au/"}, "publisher": {"@type": "Organization", "name": "DigiBeast Studios", "url": "https://digibeast.com.au/"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -26,32 +46,36 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="games.html" class="active">Games</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20your%20games.%0A%0AName%3A%0AEmail%3A%0AGame(s)%20I'm%20interested%20in%3A%0A" class="btn btn-primary">
+      <a href="trial.html" class="btn btn-primary">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
         Request Trial Access
       </a>
     </div>
   </div>
-  <button class="nav-toggle" aria-label="Toggle menu">
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
-  <div class="mobile-menu">
+  <div class="mobile-menu" id="mobile-menu">
     <div class="wrap">
       <a href="index.html">Home</a>
       <a href="games.html" class="active">Games</a>
       <a href="about.html">About</a>
+      <a href="news.html">News</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20your%20games.%0A%0AName%3A%0AEmail%3A%0AGame(s)%20I'm%20interested%20in%3A%0A" class="btn btn-primary">Request Trial Access</a>
+      <a href="trial.html" class="btn btn-primary">Request Trial Access</a>
     </div>
   </div>
 </header>
+
+<main id="main">
 
 <section class="game-hero">
   <div class="wrap">
@@ -67,12 +91,12 @@
     <div class="game-meta-row">
       <span class="pill">Business Strategy Sim</span>
       <span class="pill">Single Player</span>
-      <span class="pill">Web &amp; PC</span>
+      <span class="pill">Web browser</span>
       <span class="status-badge status-alpha">Alpha &middot; Free Trial</span>
     </div>
 
     <div class="game-cta-row">
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Snapshot%20CEO&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Snapshot%20CEO.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-lg">
+      <a href="trial.html?game=snapshot-ceo" class="btn btn-primary btn-lg">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
         Request Trial Access
       </a>
@@ -86,7 +110,7 @@
       </a>
     </div>
 
-    <div class="gallery-strip">
+    <div class="gallery-strip" tabindex="0" role="region" aria-label="Screenshot gallery">
       <img src="assets/Games/SnapshotCEO1.png" alt="Snapshot CEO — lineup of Snapshot camera lenses">
       <img src="assets/Games/Snapshotceo2.png" alt="Snapshot CEO — Snapshot flagship camera body">
       <img src="assets/Games/SnapshotCEO3.png" alt="Snapshot CEO — Snapshot telephoto lens lineup">
@@ -158,7 +182,7 @@
         <dt>Players</dt><dd>1</dd>
       </dl>
       <hr>
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Snapshot%20CEO&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Snapshot%20CEO.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-block">Request Trial Access</a>
+      <a href="trial.html?game=snapshot-ceo" class="btn btn-primary btn-block">Request Trial Access</a>
       <div style="height:10px;"></div>
       <a href="contact.html" class="btn btn-outline btn-block">Report a Bug</a>
     </aside>
@@ -171,12 +195,14 @@
       <h2>Think you can out-strategize the market?</h2>
       <p>The alpha is invite-only for now — request trial access and we'll get you set up.</p>
       <div class="hero-cta">
-        <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Snapshot%20CEO&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Snapshot%20CEO.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-lg">Request Trial Access</a>
-        <a href="game-cricket-dynasties.html" class="btn btn-outline btn-lg">Check Out Cricket Dynasties</a>
+        <a href="trial.html?game=snapshot-ceo" class="btn btn-primary btn-lg">Request Trial Access</a>
+        <a href="game-cricket-dynasties.html" class="btn btn-outline btn-lg">Check Out Cricket Dynasty</a>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -190,6 +216,8 @@
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="careers.html">Careers</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="presskit.html">Press Kit</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -197,7 +225,7 @@
         <h5>Games</h5>
         <ul>
           <li><a href="games.html">All Games</a></li>
-          <li><a href="game-cricket-dynasties.html">Cricket Dynasties</a></li>
+          <li><a href="game-cricket-dynasties.html">Cricket Dynasty</a></li>
           <li><a href="game-snapshot-ceo.html">Snapshot CEO</a></li>
         </ul>
       </div>
@@ -207,6 +235,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </div>
       <div class="footer-col newsletter">
@@ -222,7 +251,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div>&copy; 2026 DigiBeast Studios. All rights reserved.</div>
+      <div>&copy; <span data-year>2026</span> DigiBeast Studios. All rights reserved.</div>
       <div class="footer-bottom-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>

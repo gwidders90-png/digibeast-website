@@ -8,7 +8,7 @@
   --border-soft: #161c2a;
   --text: #eef1f8;
   --text-dim: #9aa3b8;
-  --text-faint: #6b7386;
+  --text-faint: #7f879c;
   --blue: #3fa9f5;
   --purple: #9b5cf6;
   --gradient: linear-gradient(90deg, var(--blue), var(--purple));
@@ -772,3 +772,49 @@ section { padding: 90px 0; }
 .center { text-align: center; }
 .mt-0 { margin-top: 0; }
 .muted { color: var(--text-faint); }
+
+/* ============ Accessibility ============ */
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 1000;
+  background: var(--blue); color: #05070d; font-weight: 700;
+  padding: 10px 16px; border-radius: 8px; transition: top .15s;
+}
+.skip-link:focus { top: 12px; }
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ============ Forms: checkboxes ============ */
+.check-group { border: 0; padding: 0; margin: 0 0 18px; }
+.check-group legend { font-size: 13.5px; font-weight: 600; margin-bottom: 10px; padding: 0; }
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--text-dim); margin-bottom: 10px; cursor: pointer; }
+.field .check input, .check input { width: 18px; height: 18px; flex: none; margin: 2px 0 0; accent-color: var(--blue); padding: 0; }
+
+/* ============ Press kit ============ */
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.asset { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.asset img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--bg); }
+.asset figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; font-size: 13.5px; color: var(--text-dim); }
+.asset figcaption a { color: var(--blue); font-weight: 600; white-space: nowrap; }
+
+/* ============ News ============ */
+.post-list { max-width: 760px; }
+.post { padding: 34px 0; border-bottom: 1px solid var(--border-soft); }
+.post:first-child { padding-top: 0; }
+.post:last-child { border-bottom: none; }
+.post-meta { font-size: 13px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; margin-bottom: 8px; }
+.post h2 { font-size: 26px; margin: 0 0 12px; }
+.post p { color: var(--text-dim); }
+.post a { color: var(--blue); }
+
+/* Links inside sentences are underlined so they don't rely on colour alone */
+main p a:not(.btn), main li a:not(.btn), .hint a, .form-note a, .post a, .legal-content a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

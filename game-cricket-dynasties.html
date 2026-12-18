@@ -3,9 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cricket Dynasties — DigiBeast Studios</title>
-<meta name="description" content="Cricket Dynasties is a deep cricket management and simulation game. Build your squad, read the pitch, and chase glory across Quick Matches, Series and a full World Cup.">
-<link rel="icon" href="assets/logos/icon.jpg">
+<title>Cricket Dynasty — DigiBeast Studios</title>
+<meta name="description" content="Cricket Dynasty is a cricket game with T20, 50-over and multi-day Test matches, 3D batting nets, and player and club manager careers across 36 clubs.">
+<link rel="canonical" href="https://digibeast.com.au/game-cricket-dynasties.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DigiBeast Studios">
+<meta property="og:title" content="Cricket Dynasty — DigiBeast Studios">
+<meta property="og:description" content="Cricket Dynasty is a cricket game with T20, 50-over and multi-day Test matches, 3D batting nets, and player and club manager careers across 36 clubs.">
+<meta property="og:url" content="https://digibeast.com.au/game-cricket-dynasties.html">
+<meta property="og:image" content="https://digibeast.com.au/assets/og/og-cricket-dynasties.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cricket Dynasty — DigiBeast Studios">
+<meta name="twitter:description" content="Cricket Dynasty is a cricket game with T20, 50-over and multi-day Test matches, 3D batting nets, and player and club manager careers across 36 clubs.">
+<meta name="twitter:image" content="https://digibeast.com.au/assets/og/og-cricket-dynasties.jpg">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +32,10 @@
   .game-icon-badge.cd { background: transparent; border: none; width: auto; height: 84px; display:flex; align-items:center; justify-content:flex-start; }
   .game-icon-badge.cd img { width: auto; height: 100%; object-fit: contain; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cricket Dynasty", "description": "Cricket Dynasty is a cricket game with T20, 50-over and multi-day Test matches, 3D batting nets, and player and club manager careers across 36 clubs.", "url": "https://digibeast.com.au/game-cricket-dynasties.html", "image": "https://digibeast.com.au/assets/og/og-cricket-dynasties.jpg", "genre": ["Sports", "Simulation", "Management"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "DigiBeast Studios", "url": "https://digibeast.com.au/"}, "publisher": {"@type": "Organization", "name": "DigiBeast Studios", "url": "https://digibeast.com.au/"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -27,53 +47,57 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="games.html" class="active">Games</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20your%20games.%0A%0AName%3A%0AEmail%3A%0AGame(s)%20I'm%20interested%20in%3A%0A" class="btn btn-primary">
+      <a href="trial.html" class="btn btn-primary">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
         Request Trial Access
       </a>
     </div>
   </div>
-  <button class="nav-toggle" aria-label="Toggle menu">
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
-  <div class="mobile-menu">
+  <div class="mobile-menu" id="mobile-menu">
     <div class="wrap">
       <a href="index.html">Home</a>
       <a href="games.html" class="active">Games</a>
       <a href="about.html">About</a>
+      <a href="news.html">News</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20your%20games.%0A%0AName%3A%0AEmail%3A%0AGame(s)%20I'm%20interested%20in%3A%0A" class="btn btn-primary">Request Trial Access</a>
+      <a href="trial.html" class="btn btn-primary">Request Trial Access</a>
     </div>
   </div>
 </header>
 
+<main id="main">
+
 <section class="game-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="games.html">Games</a> / Cricket Dynasties</div>
+    <div class="breadcrumb"><a href="games.html">Games</a> / Cricket Dynasty</div>
     <div class="game-hero-top">
       <div class="game-icon-badge cd"><img src="assets/Games/Logo.png" alt="Cricket Dynasty logo"></div>
       <div class="game-hero-title">
-        <h1>Cricket Dynasties</h1>
+        <h1>Cricket Dynasty</h1>
         <p class="tagline">Build a dynasty, one over at a time.</p>
       </div>
     </div>
 
     <div class="game-meta-row">
-      <span class="pill">Sports Management Sim</span>
+      <span class="pill">Cricket Sim &amp; Management</span>
       <span class="pill">Single Player</span>
-      <span class="pill">Web &amp; PC</span>
+      <span class="pill">Web browser</span>
       <span class="status-badge status-alpha">Alpha &middot; v0.1</span>
     </div>
 
     <div class="game-cta-row">
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Cricket%20Dynasties&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Cricket%20Dynasties.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-lg">
+      <a href="trial.html?game=cricket-dynasties" class="btn btn-primary btn-lg">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
         Request Trial Access
       </a>
@@ -87,12 +111,13 @@
       </a>
     </div>
 
-    <div class="gallery-strip">
-      <img src="assets/Games/OutToBat.png" alt="Cricket Dynasties — walking out to bat at a packed stadium">
-      <img src="public/screenshots/cricketdynasties-01-menu.png" alt="Cricket Dynasties main menu with Quick Match, Series and World Cup modes">
-      <img src="public/screenshots/cricketdynasties-02-quickmatch.png" alt="Pick Teams screen comparing West Indies and India ratings">
-      <img src="public/screenshots/cricketdynasties-03-toss.png" alt="Match Setup screen with stadium, pitch conditions and format">
-      <img src="public/screenshots/cricketdynasties-04-squad.png" alt="Pick Your XI squad selection screen">
+    <div class="gallery-strip" tabindex="0" role="region" aria-label="Screenshot gallery">
+      <img src="public/screenshots/cricketdynasty-01-menu.jpg" alt="Cricket Dynasty main menu: Exhibition Game, Batting Nets, Series, Player Career, Club Manager Career and Team Management" loading="lazy">
+      <img src="public/screenshots/cricketdynasty-02-venue.jpg" alt="Choosing the ground, pitch type and both teams for a T20" loading="lazy">
+      <img src="public/screenshots/cricketdynasty-03-lineup.jpg" alt="Setting the batting order, with each player's traits and ratings" loading="lazy">
+      <img src="public/screenshots/cricketdynasty-04-teams.jpg" alt="Team sheets for Rockhampton Raiders CC and Albury Borders CC" loading="lazy">
+      <img src="public/screenshots/cricketdynasty-05-3d-bowling.jpg" alt="Bowling in 3D: choosing line, length, field and delivery type" loading="lazy">
+      <img src="public/screenshots/cricketdynasty-06-nets.jpg" alt="Batting Nets setup: bowler type, pitch, field, camera and difficulty" loading="lazy">
     </div>
   </div>
 </section>
@@ -105,44 +130,43 @@
         About the game
       </div>
       <h2>Every match starts with a decision</h2>
-      <p>Cricket Dynasties is a deep cricket management and simulation game where you assemble a squad, read the conditions, and out-think the opposition. It's built for people who love the sport's small decisions as much as its big moments — the field placement, the bowling change, the call at the toss.</p>
-      <p>Start with a Quick Match to learn the systems, grind out a Series against a rival, or take on the world in an 8-team World Cup. Multiplayer is on the way for players who want to test their dynasty against friends.</p>
-
+      <p>Cricket Dynasty is a cricket game for people who love the sport's small decisions as much as its big moments: the batting order, the bowling change, the field you set for the last over. Play a one-off match, face a bowler in the nets, or take a club or a single player through whole seasons.</p>
+      <p>All 36 clubs, their grounds and their 570 players are original, each club with its own colours, history and home ground.</p>
       <h3 style="margin-top:40px;">Key Mechanics</h3>
       <div class="mechanic-list">
         <div class="mechanic">
           <div class="num">01</div>
           <div>
-            <h4>Full Squad Builder</h4>
-            <p>Browse detailed batting, bowling and fielding ratings for every player and hand-pick your Starting XI slot by slot — or let Auto Pick build a balanced side when you're short on time.</p>
+            <h4>Three formats</h4>
+            <p>Fast T20s, classic 50-over one-dayers, and multi-day Test matches with two innings a side, follow-ons, declarations and a pitch that wears as the match goes on.</p>
           </div>
         </div>
         <div class="mechanic">
           <div class="num">02</div>
           <div>
-            <h4>Living Pitches &amp; Stadiums</h4>
-            <p>Every ground plays differently. Choose a seam-friendly green top or a spin-heavy subcontinental track, and pick day or day-night fixtures that change how the ball behaves.</p>
+            <h4>Play it your way</h4>
+            <p>Follow a match ball by ball or over by over, simulate an innings, or step onto the field in 3D: choose your bowler, line and length, set the field and pick the delivery, from yorkers and slower balls to inswing and cutters.</p>
           </div>
         </div>
         <div class="mechanic">
           <div class="num">03</div>
           <div>
-            <h4>Match Formats That Matter</h4>
-            <p>Jump into a Quick Match for instant action, grind a best-of-3 or best-of-5 Series to prove consistency, or chase the trophy in a full 8-team World Cup tournament.</p>
+            <h4>Batting Nets in 3D</h4>
+            <p>Face pace, spin or a mix on different pitches, pick your shot and your timing, and watch replays of your boundaries and wickets from a broadcast camera or through the batter's eyes.</p>
           </div>
         </div>
         <div class="mechanic">
           <div class="num">04</div>
           <div>
-            <h4>Toss, Tactics &amp; Turns</h4>
-            <p>Win the toss, set your field, and adjust tactics as momentum swings between bat and ball over the course of an innings.</p>
+            <h4>Player and Club Manager careers</h4>
+            <p>Create a player and build a legacy, or run a club across seasons in a three-division competition: pick your squad, sign players, grow your ground and answer to the press.</p>
           </div>
         </div>
         <div class="mechanic">
           <div class="num">05</div>
           <div>
-            <h4>Multiplayer — Coming Soon</h4>
-            <p>Take your dynasty online and go head-to-head with friends once multiplayer lands.</p>
+            <h4>Players with character</h4>
+            <p>Every player has batting, bowling and fielding ratings plus traits, from flat-track bullies and green-top terrors to bowlers with the yorker or the carrom ball. Grounds, pitch types and the weather all change how a match plays.</p>
           </div>
         </div>
       </div>
@@ -152,14 +176,14 @@
       <h4>Quick Facts</h4>
       <dl>
         <dt>Developer</dt><dd>DigiBeast Studios</dd>
-        <dt>Genre</dt><dd>Sports Management Sim</dd>
+        <dt>Genre</dt><dd>Cricket sim &amp; management</dd>
         <dt>Platforms</dt><dd>Web (PC &amp; Mobile planned)</dd>
-        <dt>Modes</dt><dd>Quick Match, Series, World Cup</dd>
+        <dt>Modes</dt><dd>Exhibition, Series, Batting Nets, Player Career, Club Manager Career</dd>
         <dt>Status</dt><dd>Alpha</dd>
-        <dt>Players</dt><dd>1 (Multiplayer soon)</dd>
+        <dt>Players</dt><dd>1</dd>
       </dl>
       <hr>
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Cricket%20Dynasties&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Cricket%20Dynasties.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-block">Request Trial Access</a>
+      <a href="trial.html?game=cricket-dynasties" class="btn btn-primary btn-block">Request Trial Access</a>
       <div style="height:10px;"></div>
       <a href="contact.html" class="btn btn-outline btn-block">Report a Bug</a>
     </aside>
@@ -172,12 +196,14 @@
       <h2>Ready to build your dynasty?</h2>
       <p>The alpha is invite-only for now — request trial access and we'll get you set up.</p>
       <div class="hero-cta">
-        <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Cricket%20Dynasties&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Cricket%20Dynasties.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-lg">Request Trial Access</a>
+        <a href="trial.html?game=cricket-dynasties" class="btn btn-primary btn-lg">Request Trial Access</a>
         <a href="game-snapshot-ceo.html" class="btn btn-outline btn-lg">Check Out Snapshot CEO</a>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -191,6 +217,8 @@
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="careers.html">Careers</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="presskit.html">Press Kit</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -198,7 +226,7 @@
         <h5>Games</h5>
         <ul>
           <li><a href="games.html">All Games</a></li>
-          <li><a href="game-cricket-dynasties.html">Cricket Dynasties</a></li>
+          <li><a href="game-cricket-dynasties.html">Cricket Dynasty</a></li>
           <li><a href="game-snapshot-ceo.html">Snapshot CEO</a></li>
         </ul>
       </div>
@@ -208,6 +236,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </div>
       <div class="footer-col newsletter">
@@ -223,7 +252,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div>&copy; 2026 DigiBeast Studios. All rights reserved.</div>
+      <div>&copy; <span data-year>2026</span> DigiBeast Studios. All rights reserved.</div>
       <div class="footer-bottom-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
