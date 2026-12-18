@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     trial: '', // leave blank to send trial requests to the contact endpoint
 
   };
-  const CONTACT_EMAIL = 'info@digibeast.com.au';
+  const CONTACT_EMAIL = 'accounts@digibeast.com.au';
 
   const postForm = async (endpoint, data) => {
     const res = await fetch(endpoint, {
