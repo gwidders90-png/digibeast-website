@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://digibeast.com.au/sitemap.xml

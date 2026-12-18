@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const menu = document.querySelector('.mobile-menu');
   if (toggle && menu) {
     toggle.addEventListener('click', () => {
-      menu.classList.toggle('open');
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
@@ -28,6 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const FORM_ENDPOINTS = {
     contact: '',
     newsletter: '',
+    trial: '', // leave blank to send trial requests to the contact endpoint
+
   };
   const CONTACT_EMAIL = 'info@digibeast.com.au';
 
@@ -132,6 +135,67 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Trial access form
+  const trialForm = document.getElementById('trial-form');
+  if (trialForm) {
+    const wanted = new URLSearchParams(window.location.search).get('game');
+    if (wanted) {
+      const box = trialForm.querySelector('[data-game="' + wanted + '"]');
+      if (box) box.checked = true;
+    }
+
+    trialForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('trial-status');
+      const games = [...trialForm.querySelectorAll('input[name="games"]:checked')].map((el) => el.value);
+      let valid = games.length > 0;
+      trialForm.querySelectorAll('[required]').forEach((field) => {
+        if (field.type === 'checkbox' ? !field.checked : (!field.value.trim() || !field.checkValidity())) valid = false;
+      });
+      if (!valid) {
+        status.textContent = 'Please fill in your name and a valid email, pick at least one game, and confirm your age.';
+        status.className = 'form-status err';
+        return;
+      }
+
+      const data = new FormData(trialForm);
+      data.set('games', games.join(', '));
+      data.set('topic', 'Trial access request');
+      const endpoint = FORM_ENDPOINTS.trial || FORM_ENDPOINTS.contact;
+
+      if (!endpoint) {
+        const body = 'Name: ' + data.get('name') + '\nEmail: ' + data.get('email') +
+          '\nGames: ' + data.get('games') + '\nDevice: ' + data.get('device') +
+          '\nHeard about us: ' + (data.get('source') || '-') +
+          '\nNewsletter: ' + (data.get('newsletter') ? 'yes' : 'no') +
+          '\n\n' + (data.get('message') || '');
+        openMail('Trial Access Request', body);
+        status.textContent = 'Your email app should open with your request ready — just hit send. Nothing opened? Email us at ' + CONTACT_EMAIL + '.';
+        status.className = 'form-status ok';
+        return;
+      }
+
+      const btn = trialForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      status.className = 'form-status';
+      try {
+        await postForm(endpoint, data);
+        status.textContent = "Thanks! Your request is in. We'll email you access details within 2-3 business days.";
+        status.className = 'form-status ok';
+        trialForm.reset();
+      } catch (err) {
+        status.textContent = "Sorry, your request couldn't be sent. Please try again or email us at " + CONTACT_EMAIL + '.';
+        status.className = 'form-status err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // Keep the copyright year current
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
   // Gallery lightbox (simple)
   document.querySelectorAll('.gallery-strip img').forEach((img) => {

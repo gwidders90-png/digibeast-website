@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cricket Dynasties — DigiBeast Studios</title>
 <meta name="description" content="Cricket Dynasties is a deep cricket management and simulation game. Build your squad, read the pitch, and chase glory across Quick Matches, Series and a full World Cup.">
-<link rel="icon" href="assets/logos/icon.jpg">
+<link rel="canonical" href="https://digibeast.com.au/game-cricket-dynasties.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DigiBeast Studios">
+<meta property="og:title" content="Cricket Dynasties — DigiBeast Studios">
+<meta property="og:description" content="Cricket Dynasties is a deep cricket management and simulation game. Build your squad, read the pitch, and chase glory across Quick Matches, Series and a full World Cup.">
+<meta property="og:url" content="https://digibeast.com.au/game-cricket-dynasties.html">
+<meta property="og:image" content="https://digibeast.com.au/assets/og/og-cricket-dynasties.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cricket Dynasties — DigiBeast Studios">
+<meta name="twitter:description" content="Cricket Dynasties is a deep cricket management and simulation game. Build your squad, read the pitch, and chase glory across Quick Matches, Series and a full World Cup.">
+<meta name="twitter:image" content="https://digibeast.com.au/assets/og/og-cricket-dynasties.jpg">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +32,10 @@
   .game-icon-badge.cd { background: transparent; border: none; width: auto; height: 84px; display:flex; align-items:center; justify-content:flex-start; }
   .game-icon-badge.cd img { width: auto; height: 100%; object-fit: contain; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cricket Dynasties", "description": "A deep cricket management and simulation game: build your squad, read the conditions and chase glory across Quick Matches, Series and a full World Cup.", "url": "https://digibeast.com.au/game-cricket-dynasties.html", "image": "https://digibeast.com.au/assets/og/og-cricket-dynasties.jpg", "genre": ["Sports", "Simulation", "Management"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "DigiBeast Studios", "url": "https://digibeast.com.au/"}, "publisher": {"@type": "Organization", "name": "DigiBeast Studios", "url": "https://digibeast.com.au/"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap">
@@ -27,32 +47,36 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="games.html" class="active">Games</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20your%20games.%0A%0AName%3A%0AEmail%3A%0AGame(s)%20I'm%20interested%20in%3A%0A" class="btn btn-primary">
+      <a href="trial.html" class="btn btn-primary">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
         Request Trial Access
       </a>
     </div>
   </div>
-  <button class="nav-toggle" aria-label="Toggle menu">
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
-  <div class="mobile-menu">
+  <div class="mobile-menu" id="mobile-menu">
     <div class="wrap">
       <a href="index.html">Home</a>
       <a href="games.html" class="active">Games</a>
       <a href="about.html">About</a>
+      <a href="news.html">News</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20your%20games.%0A%0AName%3A%0AEmail%3A%0AGame(s)%20I'm%20interested%20in%3A%0A" class="btn btn-primary">Request Trial Access</a>
+      <a href="trial.html" class="btn btn-primary">Request Trial Access</a>
     </div>
   </div>
 </header>
+
+<main id="main">
 
 <section class="game-hero">
   <div class="wrap">
@@ -68,12 +92,12 @@
     <div class="game-meta-row">
       <span class="pill">Sports Management Sim</span>
       <span class="pill">Single Player</span>
-      <span class="pill">Web &amp; PC</span>
+      <span class="pill">Web browser</span>
       <span class="status-badge status-alpha">Alpha &middot; v0.1</span>
     </div>
 
     <div class="game-cta-row">
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Cricket%20Dynasties&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Cricket%20Dynasties.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-lg">
+      <a href="trial.html?game=cricket-dynasties" class="btn btn-primary btn-lg">
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
         Request Trial Access
       </a>
@@ -87,7 +111,7 @@
       </a>
     </div>
 
-    <div class="gallery-strip">
+    <div class="gallery-strip" tabindex="0" role="region" aria-label="Screenshot gallery">
       <img src="assets/Games/OutToBat.png" alt="Cricket Dynasties — walking out to bat at a packed stadium">
       <img src="public/screenshots/cricketdynasties-01-menu.png" alt="Cricket Dynasties main menu with Quick Match, Series and World Cup modes">
       <img src="public/screenshots/cricketdynasties-02-quickmatch.png" alt="Pick Teams screen comparing West Indies and India ratings">
@@ -159,7 +183,7 @@
         <dt>Players</dt><dd>1 (Multiplayer soon)</dd>
       </dl>
       <hr>
-      <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Cricket%20Dynasties&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Cricket%20Dynasties.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-block">Request Trial Access</a>
+      <a href="trial.html?game=cricket-dynasties" class="btn btn-primary btn-block">Request Trial Access</a>
       <div style="height:10px;"></div>
       <a href="contact.html" class="btn btn-outline btn-block">Report a Bug</a>
     </aside>
@@ -172,12 +196,14 @@
       <h2>Ready to build your dynasty?</h2>
       <p>The alpha is invite-only for now — request trial access and we'll get you set up.</p>
       <div class="hero-cta">
-        <a href="mailto:info@digibeast.com.au?subject=Trial%20Access%20Request%20-%20Cricket%20Dynasties&amp;body=Hi%20DigiBeast%20team%2C%0A%0AI'd%20like%20to%20request%20trial%20access%20to%20Cricket%20Dynasties.%0A%0AName%3A%0AEmail%3A%0A" class="btn btn-primary btn-lg">Request Trial Access</a>
+        <a href="trial.html?game=cricket-dynasties" class="btn btn-primary btn-lg">Request Trial Access</a>
         <a href="game-snapshot-ceo.html" class="btn btn-outline btn-lg">Check Out Snapshot CEO</a>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -191,6 +217,8 @@
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="careers.html">Careers</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="presskit.html">Press Kit</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -208,6 +236,7 @@
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
       </div>
       <div class="footer-col newsletter">
@@ -223,7 +252,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div>&copy; 2026 DigiBeast Studios. All rights reserved.</div>
+      <div>&copy; <span data-year>2026</span> DigiBeast Studios. All rights reserved.</div>
       <div class="footer-bottom-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>

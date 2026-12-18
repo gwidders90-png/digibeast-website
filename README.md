@@ -12,7 +12,7 @@ A static marketing site for DigiBeast Studios, showcasing **Cricket Dynasties** 
 
 ## Pages
 
-Home · Games · Cricket Dynasties · Snapshot CEO · About · FAQ · Careers · Contact · Privacy Policy · Terms of Service
+Home · Games · Cricket Dynasties · Snapshot CEO · News · Request Trial Access · About · Press Kit · FAQ · Careers · Contact · Privacy Policy · Terms of Service · Accessibility · 404
 
 ## Running locally
 
@@ -24,8 +24,10 @@ Then open the printed localhost URL.
 
 ## Things to wire up before going live
 
-- **Contact form & newsletter form**: create two forms at a provider such as [Formspree](https://formspree.io) and paste their endpoint URLs into `FORM_ENDPOINTS` at the top of the forms section in `js/main.js`. Until then, both forms open the visitor's email app with the message pre-filled, so nothing is silently lost.
+- **Contact form & newsletter form**: create two forms at a provider such as [Formspree](https://formspree.io) and paste their endpoint URLs into `FORM_ENDPOINTS` at the top of the forms section in `js/main.js` (the trial access form uses the contact endpoint unless you give it its own). Until then, both forms open the visitor's email app with the message pre-filled, so nothing is silently lost.
 - **Discord / Twitter / YouTube links** in the header and footer are placeholders (`href="#"`) — swap in your real profile URLs.
+- **Hosting**: the site is published by GitHub Pages (see `CNAME`). `404.html`, `sitemap.xml` and `robots.txt` are picked up automatically.
+- **New pages or URLs**: add them to `sitemap.xml`.
 - **Download buttons** on the game pages are intentionally disabled placeholders until PC/mobile builds exist. "Play in Browser" already links to the live games.
 - **Email address** used across Contact/Privacy/Terms (`info@digibeast.com.au`) is a placeholder — replace with your real inbox.
 - Re-run `node scripts/shot.mjs` any time you want fresh screenshots from the live games.
