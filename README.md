@@ -24,7 +24,7 @@ Then open the printed localhost URL.
 
 ## Things to wire up before going live
 
-- **Contact form & newsletter form** are front-end only right now (they show a success message but don't send anywhere). Wire them to a real backend or a service like Formspree/Netlify Forms.
+- **Contact form & newsletter form**: create two forms at a provider such as [Formspree](https://formspree.io) and paste their endpoint URLs into `FORM_ENDPOINTS` at the top of the forms section in `js/main.js`. Until then, both forms open the visitor's email app with the message pre-filled, so nothing is silently lost.
 - **Discord / Twitter / YouTube links** in the header and footer are placeholders (`href="#"`) — swap in your real profile URLs.
 - **Download buttons** on the game pages are intentionally disabled placeholders until PC/mobile builds exist. "Play in Browser" already links to the live games.
 - **Email address** used across Contact/Privacy/Terms (`info@digibeast.com.au`) is a placeholder — replace with your real inbox.
