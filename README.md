@@ -29,5 +29,5 @@ Then open the printed localhost URL.
 - **Hosting**: the site is published by GitHub Pages (see `CNAME`). `404.html`, `sitemap.xml` and `robots.txt` are picked up automatically.
 - **New pages or URLs**: add them to `sitemap.xml`.
 - **Download buttons** on the game pages are intentionally disabled placeholders until PC/mobile builds exist. "Play in Browser" already links to the live games.
-- **Email address** used across Contact/Privacy/Terms (`info@digibeast.com.au`) is a placeholder — replace with your real inbox.
+- **Email address**: `accounts@digibeast.com.au` is used across the site (Contact, Privacy, Terms, press kit and the form fallbacks in `js/main.js`).
 - Re-run `node scripts/shot.mjs` any time you want fresh screenshots from the live games.
