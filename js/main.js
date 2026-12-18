@@ -22,26 +22,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------------------------------------------------------------------------
   // Forms
-  // Paste your form endpoints here (for example from formspree.io:
-  // "https://formspree.io/f/abcdwxyz"). Until an endpoint is set, the forms
-  // open the visitor's email app instead, so no message is ever silently lost.
+  // Forms are sent to Formspree with AJAX (fetch), so visitors stay on the page.
+  // If an endpoint is left blank, that form opens the visitor's email app
+  // instead, so no message is ever silently lost.
   // ---------------------------------------------------------------------------
+  // Formspree forms. Trial requests go to the contact form with their own
+  // subject line; give them a form of their own by pasting its URL below.
   const FORM_ENDPOINTS = {
-    contact: '',
-    newsletter: '',
+    contact: 'https://formspree.io/f/mrpkaqyv',
+    newsletter: 'https://formspree.io/f/mnpvbdge',
     trial: '', // leave blank to send trial requests to the contact endpoint
-
   };
   const CONTACT_EMAIL = 'accounts@digibeast.com.au';
 
-  const postForm = async (endpoint, data) => {
+  // Sends a form to Formspree with AJAX, so visitors stay on the page.
+  // `subject` becomes the email subject; `_gotcha` is Formspree's spam trap.
+  const postForm = async (endpoint, data, subject) => {
+    if (data.get('_gotcha')) return; // filled in by a bot: drop it quietly
+    if (subject) data.set('_subject', subject);
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: data,
     });
-    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    if (!res.ok) {
+      let message = '';
+      try {
+        const json = await res.json();
+        if (json && Array.isArray(json.errors)) message = json.errors.map((er) => er.message).join(' ');
+      } catch (e) { /* not JSON */ }
+      const err = new Error('Request failed: ' + res.status);
+      err.userMessage = message;
+      throw err;
+    }
   };
+
+  // Hidden spam trap on every form: people never see it, bots fill it in.
+  document.querySelectorAll('.newsletter-form, #contact-form, #trial-form').forEach((form) => {
+    const trap = document.createElement('input');
+    trap.type = 'text';
+    trap.name = '_gotcha';
+    trap.tabIndex = -1;
+    trap.autocomplete = 'off';
+    trap.setAttribute('aria-hidden', 'true');
+    trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0;';
+    form.appendChild(trap);
+  });
 
   const openMail = (subject, body) => {
     window.location.href = 'mailto:' + CONTACT_EMAIL +
@@ -78,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       btn.disabled = true;
       try {
-        await postForm(FORM_ENDPOINTS.newsletter, new FormData(form));
+        await postForm(FORM_ENDPOINTS.newsletter, new FormData(form), 'Newsletter sign-up');
         btn.innerHTML = '&#10003;';
         input.value = '';
         setNote("You're subscribed. Thanks for joining!");
@@ -123,12 +149,12 @@ document.addEventListener('DOMContentLoaded', () => {
       status.textContent = 'Sending…';
       status.className = 'form-status';
       try {
-        await postForm(FORM_ENDPOINTS.contact, data);
+        await postForm(FORM_ENDPOINTS.contact, data, '[' + data.get('topic') + '] Website enquiry');
         status.textContent = "Thanks — your message has been sent. We'll get back to you within 2-3 business days.";
         status.className = 'form-status ok';
         contactForm.reset();
       } catch (err) {
-        status.textContent = "Sorry, your message couldn't be sent. Please try again or email us at " + CONTACT_EMAIL + '.';
+        status.textContent = (err.userMessage ? err.userMessage + ' ' : "Sorry, your message couldn't be sent. ") + 'Please try again or email us at ' + CONTACT_EMAIL + '.';
         status.className = 'form-status err';
       } finally {
         btn.disabled = false;
@@ -181,12 +207,12 @@ document.addEventListener('DOMContentLoaded', () => {
       status.textContent = 'Sending…';
       status.className = 'form-status';
       try {
-        await postForm(endpoint, data);
+        await postForm(endpoint, data, 'Trial access request: ' + data.get('games'));
         status.textContent = "Thanks! Your request is in. We'll email you access details within 2-3 business days.";
         status.className = 'form-status ok';
         trialForm.reset();
       } catch (err) {
-        status.textContent = "Sorry, your request couldn't be sent. Please try again or email us at " + CONTACT_EMAIL + '.';
+        status.textContent = (err.userMessage ? err.userMessage + ' ' : "Sorry, your request couldn't be sent. ") + 'Please try again or email us at ' + CONTACT_EMAIL + '.';
         status.className = 'form-status err';
       } finally {
         btn.disabled = false;

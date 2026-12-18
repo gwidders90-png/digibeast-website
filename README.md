@@ -24,7 +24,7 @@ Then open the printed localhost URL.
 
 ## Things to wire up before going live
 
-- **Contact form & newsletter form**: create two forms at a provider such as [Formspree](https://formspree.io) and paste their endpoint URLs into `FORM_ENDPOINTS` at the top of the forms section in `js/main.js` (the trial access form uses the contact endpoint unless you give it its own). Until then, both forms open the visitor's email app with the message pre-filled, so nothing is silently lost.
+- **Contact form & newsletter form**: connected to [Formspree](https://formspree.io) through `FORM_ENDPOINTS` at the top of the forms section in `js/main.js` (contact `mrpkaqyv`, newsletter `mnpvbdge`). Trial access requests go to the contact form with their own subject line unless you give them a form of their own. Each form has a hidden spam trap (`_gotcha`). If an endpoint is ever cleared, that form falls back to opening the visitor's email app, so nothing is silently lost.
 - **Discord / Twitter / YouTube links** in the header and footer are placeholders (`href="#"`) — swap in your real profile URLs.
 - **Hosting**: the site is published by GitHub Pages (see `CNAME`). `404.html`, `sitemap.xml` and `robots.txt` are picked up automatically.
 - **New pages or URLs**: add them to `sitemap.xml`.
