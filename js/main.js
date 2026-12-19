@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Hidden spam trap on every form: people never see it, bots fill it in.
-  document.querySelectorAll('.newsletter-form, #contact-form, #trial-form').forEach((form) => {
+  document.querySelectorAll('.newsletter-form, #contact-form, #trial-form, #feedback-form').forEach((form) => {
     const trap = document.createElement('input');
     trap.type = 'text';
     trap.name = '_gotcha';
@@ -174,6 +174,55 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Trial access form
+  // Game feedback form (e.g. /feedback/tracktales.html): goes to the contact endpoint,
+  // with the game and star rating in the email subject.
+  const feedbackForm = document.getElementById('feedback-form');
+  if (feedbackForm) {
+    const game = feedbackForm.dataset.game || 'Game';
+    feedbackForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('feedback-status');
+      const picked = (name) => feedbackForm.querySelector('input[name="' + name + '"]:checked');
+      const email = feedbackForm.querySelector('input[name="email"]');
+      const missing = [];
+      if (!picked('platform')) missing.push('where you played');
+      if (!picked('rating')) missing.push('how much they enjoyed it');
+      if (email.value.trim() && !email.checkValidity()) missing.push('a valid email (or leave it blank)');
+      if (!feedbackForm.querySelector('input[name="grown_up_confirmed"]').checked) missing.push("the grown-up box");
+      if (missing.length) {
+        status.textContent = 'Please fill in ' + missing.join(', ') + '.';
+        status.className = 'form-status err';
+        return;
+      }
+
+      const data = new FormData(feedbackForm);
+      const areas = data.getAll('areas');
+      data.delete('areas');
+      data.set('areas', areas.join(', ') || '-');
+      data.set('game', game);
+      data.set('topic', game + ' feedback');
+      if (data.get('email')) data.set('_replyto', data.get('email'));
+      const stars = String(data.get('rating')).charAt(0);
+      const subject = game + ' feedback: ' + stars + '/5, ' + data.get('platform');
+
+      const btn = feedbackForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      status.className = 'form-status';
+      try {
+        await postForm(FORM_ENDPOINTS.contact, data, subject);
+        status.textContent = 'Thank you! Your feedback is in, and we read every one.';
+        status.className = 'form-status ok';
+        feedbackForm.reset();
+      } catch (err) {
+        status.textContent = (err.userMessage ? err.userMessage + ' ' : "Sorry, your feedback couldn't be sent. ") + 'Please try again or email us at ' + CONTACT_EMAIL + '.';
+        status.className = 'form-status err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   const trialForm = document.getElementById('trial-form');
   if (trialForm) {
     const wanted = new URLSearchParams(window.location.search).get('game');
