@@ -30,10 +30,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // subject line; give them a form of their own by pasting its URL below.
   const FORM_ENDPOINTS = {
     contact: 'https://formspree.io/f/mrpkaqyv',
-    newsletter: 'https://formspree.io/f/mnpvbdge',
     trial: '', // leave blank to send trial requests to the contact endpoint
   };
   const CONTACT_EMAIL = 'accounts@digibeast.com.au';
+
+  // Newsletter list lives in Supabase. The publishable key is meant to be
+  // public: it can only call the subscribe/unsubscribe functions, never read
+  // the list. See supabase/migrations/20261219_newsletter.sql.
+  const SUPABASE_URL = 'https://qplcyqhpjhbtwivngggi.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_lZuVDUELojsV02K-lLKopA_CWls97fO';
+  const supabaseRpc = async (fn, args) => {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args),
+    });
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    return res.status === 204 ? null : res.json();
+  };
+  const subscribeEmail = (email, source) =>
+    supabaseRpc('newsletter_subscribe', { p_email: email, p_source: source || window.location.pathname });
 
   // Sends a form to Formspree with AJAX, so visitors stay on the page.
   // `subject` becomes the email subject; `_gotcha` is Formspree's spam trap.
@@ -96,15 +112,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const btn = form.querySelector('button');
       const original = btn.innerHTML;
 
-      if (!FORM_ENDPOINTS.newsletter) {
-        openMail('Newsletter sign-up', 'Please add ' + input.value + ' to the DigiBeast Studios newsletter.');
-        setNote('Your email app should open — send the message to finish signing up.');
-        return;
-      }
-
       btn.disabled = true;
       try {
-        await postForm(FORM_ENDPOINTS.newsletter, new FormData(form), 'Newsletter sign-up');
+        if (form.querySelector('input[name="_gotcha"]')?.value) return; // bot
+        await subscribeEmail(input.value);
         btn.innerHTML = '&#10003;';
         input.value = '';
         setNote("You're subscribed. Thanks for joining!");
@@ -208,6 +219,9 @@ document.addEventListener('DOMContentLoaded', () => {
       status.className = 'form-status';
       try {
         await postForm(endpoint, data, 'Trial access request: ' + data.get('games'));
+        if (data.get('newsletter')) {
+          subscribeEmail(data.get('email'), '/trial.html').catch(() => {}); // the request itself already went through
+        }
         status.textContent = "Thanks! Your request is in. We'll email you access details within 2-3 business days.";
         status.className = 'form-status ok';
         trialForm.reset();
@@ -218,6 +232,22 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.disabled = false;
       }
     });
+  }
+
+  // Unsubscribe page: /unsubscribe.html?t=<token from the email link>
+  const unsubStatus = document.getElementById('unsubscribe-status');
+  if (unsubStatus) {
+    const token = new URLSearchParams(window.location.search).get('t');
+    const show = (text, ok) => { unsubStatus.textContent = text; unsubStatus.className = 'form-status ' + (ok ? 'ok' : 'err'); };
+    if (!token || !/^[0-9a-f-]{36}$/i.test(token)) {
+      show('This unsubscribe link looks incomplete. Please use the link from your email, or contact us at ' + CONTACT_EMAIL + '.', false);
+    } else {
+      supabaseRpc('newsletter_unsubscribe', { p_token: token })
+        .then((ok) => ok
+          ? show("You've been unsubscribed. You won't get any more newsletter emails from us.", true)
+          : show("We couldn't find that subscription. If you're still getting emails, contact us at " + CONTACT_EMAIL + '.', false))
+        .catch(() => show('Something went wrong. Please try again, or email ' + CONTACT_EMAIL + " and we'll remove you.", false));
+    }
   }
 
   // Keep the copyright year current
