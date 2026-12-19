@@ -280,11 +280,12 @@ section { padding: 90px 0; }
 /* ============ Game cards ============ */
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  max-width: 860px;
+  max-width: 1200px;
   margin: 0 auto;
 }
+@media (max-width: 980px) { .game-grid { grid-template-columns: repeat(2, 1fr); max-width: 860px; } }
 @media (max-width: 680px) { .game-grid { grid-template-columns: 1fr; } }
 
 .card {
