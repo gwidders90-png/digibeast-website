@@ -51,7 +51,7 @@ try {
 
 // ---- Cricket Dynasty (cricket-sim) ----
 const page2 = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page2.goto('https://cricket-sim-lyart.vercel.app', { waitUntil: 'networkidle' });
+await page2.goto('https://cricket.digibeast.com.au', { waitUntil: 'networkidle' });
 await page2.waitForTimeout(3000); // let splash screen pass
 await page2.screenshot({ path: path.join(outDir, 'cricketdynasties-01-menu.png') });
 console.log('saved cricketdynasties-01-menu.png');

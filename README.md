@@ -1,6 +1,6 @@
 # DigiBeast Studios — Website
 
-A static marketing site for DigiBeast Studios, showcasing **Cricket Dynasty** and **Snapshot CEO**.
+A static marketing site for DigiBeast Studios, showcasing **Line & Length: Cricket Sim** (formerly Cricket Dynasty) and **Snapshot CEO**.
 
 ## Structure
 
@@ -12,7 +12,7 @@ A static marketing site for DigiBeast Studios, showcasing **Cricket Dynasty** an
 
 ## Pages
 
-Home · Games · Cricket Dynasty · Snapshot CEO · News · Request Trial Access · About · Press Kit · FAQ · Careers · Contact · Privacy Policy · Terms of Service · Accessibility · 404
+Home · Games · Line & Length · Snapshot CEO · News · Request Trial Access · About · Press Kit · FAQ · Careers · Contact · Privacy Policy · Terms of Service · Accessibility · 404
 
 ## Running locally
 
