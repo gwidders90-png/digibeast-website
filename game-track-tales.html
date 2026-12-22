@@ -104,6 +104,10 @@
         <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
         Join the Android Test
       </a>
+      <a href="#notify" class="btn btn-outline btn-lg">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        Notify Me
+      </a>
     </div>
 
     <div class="gallery-strip" tabindex="0" role="region" aria-label="Screenshot gallery">
@@ -186,6 +190,28 @@
       <div style="height:10px;"></div>
       <a href="privacy/tracktales.html" class="btn btn-outline btn-block">Privacy Policy</a>
     </aside>
+  </div>
+</section>
+
+<!-- The holding area until Track Tales is on Google Play: the game's own "Get it on Google
+     Play" button comes here (#notify). Sign-ups go to the contact form (js/main.js, notify-form). -->
+<section id="notify">
+  <div class="wrap" style="max-width:640px;">
+    <div class="form-card">
+      <h2 style="margin-top:0;">Tell me when it&rsquo;s on Google Play</h2>
+      <p>Track Tales is being tested on Google Play right now. Leave your email and we&rsquo;ll send you one email when it&rsquo;s out. That&rsquo;s all, unless you tick the newsletter too.</p>
+      <form id="notify-form" data-game="Track Tales" novalidate>
+        <div class="field">
+          <label for="n-email">Email *</label>
+          <input type="email" id="n-email" name="email" autocomplete="email" required>
+        </div>
+        <label class="check"><input type="checkbox" name="grown_up_confirmed" value="yes" required> I&rsquo;m a grown-up (18 or over). *</label>
+        <label class="check"><input type="checkbox" name="newsletter" value="yes"> Also send me the DigiBeast newsletter (optional).</label>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:18px;">Notify Me</button>
+        <div id="notify-status" class="form-status" role="status"></div>
+        <div class="hint" style="margin-top:14px;">We use your email only to tell you when Track Tales is out (and for the newsletter, if you tick it). See our <a href="privacy.html" style="color:var(--blue);">Privacy Policy</a>.</div>
+      </form>
+    </div>
   </div>
 </section>
 

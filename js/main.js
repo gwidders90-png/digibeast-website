@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Hidden spam trap on every form: people never see it, bots fill it in.
-  document.querySelectorAll('.newsletter-form, #contact-form, #trial-form, #feedback-form').forEach((form) => {
+  document.querySelectorAll('.newsletter-form, #contact-form, #trial-form, #feedback-form, #notify-form').forEach((form) => {
     const trap = document.createElement('input');
     trap.type = 'text';
     trap.name = '_gotcha';
@@ -276,6 +276,58 @@ document.addEventListener('DOMContentLoaded', () => {
         trialForm.reset();
       } catch (err) {
         status.textContent = (err.userMessage ? err.userMessage + ' ' : "Sorry, your request couldn't be sent. ") + 'Please try again or email us at ' + CONTACT_EMAIL + '.';
+        status.className = 'form-status err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // "Tell me when it's out" (e.g. #notify on /game-track-tales.html): goes to the contact
+  // endpoint with its own subject line, so the launch list is easy to find in the inbox.
+  const notifyForm = document.getElementById('notify-form');
+  if (notifyForm) {
+    const game = notifyForm.dataset.game || 'Game';
+    notifyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('notify-status');
+      const email = notifyForm.querySelector('input[name="email"]');
+      const missing = [];
+      if (!email.value.trim() || !email.checkValidity()) missing.push('a valid email');
+      if (!notifyForm.querySelector('input[name="grown_up_confirmed"]').checked) missing.push('the grown-up box');
+      if (missing.length) {
+        status.textContent = 'Please fill in ' + missing.join(' and ') + '.';
+        status.className = 'form-status err';
+        return;
+      }
+
+      const data = new FormData(notifyForm);
+      data.set('game', game);
+      data.set('topic', game + ': notify me on Google Play');
+      data.set('_replyto', data.get('email'));
+      const subject = game + ': notify me on Google Play';
+
+      if (!FORM_ENDPOINTS.contact) {
+        openMail(subject, 'Please email me when ' + game + ' is on Google Play.\n\nEmail: ' + data.get('email') + '\nNewsletter: ' + (data.get('newsletter') ? 'yes' : 'no'));
+        status.textContent = 'Your email app should open with your request ready — just hit send.';
+        status.className = 'form-status ok';
+        return;
+      }
+
+      const btn = notifyForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      status.className = 'form-status';
+      try {
+        await postForm(FORM_ENDPOINTS.contact, data, subject);
+        if (data.get('newsletter')) {
+          subscribeEmail(data.get('email'), window.location.pathname + '#notify').catch(() => {}); // the sign-up already went through
+        }
+        status.textContent = "You're on the list! We'll email you when " + game + ' is on Google Play.';
+        status.className = 'form-status ok';
+        notifyForm.reset();
+      } catch (err) {
+        status.textContent = (err.userMessage ? err.userMessage + ' ' : "Sorry, that didn't go through. ") + 'Please try again or email us at ' + CONTACT_EMAIL + '.';
         status.className = 'form-status err';
       } finally {
         btn.disabled = false;
